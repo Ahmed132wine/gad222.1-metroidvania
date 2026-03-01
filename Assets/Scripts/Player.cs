@@ -19,6 +19,8 @@ public class Player : MonoBehaviour
     bool jumped;
 
     Rigidbody2D rb;
+    Animator playerAnimator;
+    SpriteRenderer SR;
     
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -42,11 +44,25 @@ public class Player : MonoBehaviour
     void Move()
     {
         rb.velocity = new Vector2 (movementInput.x*speed, rb.velocity.y);
+        if (Mathf.Abs(movementInput.x) > 0.01f)
+        {
+            playerAnimator.SetBool("Running",true);
+        }
+        else
+        {
+            playerAnimator.SetBool("Running",false);
+        }
+
+        if (movementInput.x > 0.01f) { SR.flipX = false; }
+        if (movementInput.x < -0.01f) { SR.flipX = true; }
+        
     }
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D> ();
+        playerAnimator = GetComponent<Animator>();
+        SR = GetComponent<SpriteRenderer>();
     }
 
     
